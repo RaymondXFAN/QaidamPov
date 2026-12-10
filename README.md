@@ -5,7 +5,7 @@ a spatially blind baseline outperforms a fine-tuned geospatial foundation model.
 
 Code, data-reconstruction pipeline, experiment suite and figure pipeline for the manuscript
 *"Spatial Leakage and Label Separability Drive Reported Salinization-Mapping Accuracy"*
-(X. Pang, X. Fan, Q. Xie, W. Ma, L. Tang, Y. Zhu, L. Zhao).
+(X. Pang, X. Fan, W. Ma, L. Tang, Y. Zhu, L. Zhao).
 
 Everything is rebuilt from **free, public** data — Sentinel-2 L2A through the AWS Earth Search
 STAC API, and ESA WorldCover for the labels — so the benchmark can be regenerated from scratch
@@ -48,7 +48,7 @@ reproducible benchmark and reports the decomposition for five model families.
 |One band, one threshold (B04)|IoU **0.821**|
 |Six-band linear model|IoU **0.890**|
 |Spatially blind Random Forest|IoU **0.9267** patch-level / **0.8686** tile-level — best in the study|
-|Fine-tuned Prithvi-EO-1.0|IoU 0.9101 patch-level / 0.8205 tile-level|
+|Fine-tuned Prithvi-EO-1.0|IoU 0.8987 patch-level / 0.8205 tile-level|
 |U-Net protocol gap (patch → tile)|**11.6 points** = 4.9 (duplicated patches) + 6.7 (same-tile neighbourhood)|
 |Placebo-corrected duplication effect (U-Net)|**+1.71 pp** \[0.75, 2.67], 8/8 seeds, p = 0.0078|
 |Family gradient of the duplication effect|1.71 / 2.06 / 2.97 / 4.40 / 5.19 pp (U-Net, CNN, Prithvi, XGB, RF)|
@@ -75,47 +75,47 @@ QaidamPov/
 ├── LICENSE                      MIT
 ├── supp/                        experiment suite
 │   ├── common.py                models, data loading, metrics, statistics
-│   ├── paired\\\_stats.py          paired t / sign-flip permutation / bootstrap
-│   ├── exp\\\_a\\\_multiseed\\\_lambda.py    EXP-A  multi-seed × λ grid
-│   ├── exp\\\_b\\\_export\\\_raw\\\_metrics.py  EXP-B  raw confusion matrices
-│   ├── exp\\\_c\\\_unet\\\_baseline.py       EXP-C  U-Net single / dual
-│   ├── exp\\\_d\\\_spatial\\\_split.py       EXP-D  tile-level split (audit / split / train)
-│   ├── exp\\\_e\\\_diagnostic.py          EXP-E  difficulty-stratified diagnostic
-│   ├── exp\\\_f\\\_classical\\\_baselines.py EXP-F  Random Forest, XGBoost
-│   ├── exp\\\_g\\\_prithvi\\\_rerun.py       EXP-G  Prithvi-EO-1.0 + LoRA
-│   ├── exp\\\_h\\\_paired\\\_pixel\\\_tests.py  EXP-H  paired pixel-level tests
-│   ├── exp\\\_i\\\_change\\\_head\\\_loss.py    EXP-I  three change-head losses (9 runs)
-│   ├── exp\\\_j\\\_split\\\_report.py        EXP-J  split composition report
-│   ├── exp\\\_k\\\_label\\\_purity.py        EXP-K  separability ladder
-│   ├── exp\\\_m\\\_clean\\\_aux.py           EXP-M  geometry-based auxiliary label
-│   ├── exp\\\_n\\\_paired\\\_stats.py        EXP-N  paired statistics export
-│   ├── exp\\\_p\\\_common\\\_test.py         EXP-P  common evaluation set assembly
-│   ├── exp\\\_q\\\_common\\\_eval.py         EXP-Q  per-model evaluation on the common set
-│   ├── exp\\\_r\\\_did.py                 EXP-R  placebo / difference-in-differences
-│   ├── exp\\\_t\\\_leaveout.py            EXP-T  U-Net leave-out, disjoint seeds
-│   ├── exp\\\_u\\\_ablation\\\_all.py        EXP-U  controlled ablation, five families
-│   ├── exp\\\_v\\\_matched\\\_arm.py         EXP-V  sample-size-matched arm C′
-│   ├── exp\\\_x\\\_table1\\\_8seed.py        EXP-X  eight-seed top-up for Table I
-│   ├── review\\\_patch\\\_tables.py       assembles manuscript tables from run JSON
-│   ├── audit\\\_paper\\\_numbers.py       results vs manuscript, exits non-zero on mismatch
-│   ├── selftest\\\_p1\\\_extra.py         26 data-free checks
-│   ├── selftest\\\_p2.py               18 data-free checks
-│   └── run\\\_\\\*.sh                     batch drivers (gates, logs, idempotent)
+│   ├── paired\_stats.py          paired t / sign-flip permutation / bootstrap
+│   ├── exp\_a\_multiseed\_lambda.py    EXP-A  multi-seed × λ grid
+│   ├── exp\_b\_export\_raw\_metrics.py  EXP-B  raw confusion matrices
+│   ├── exp\_c\_unet\_baseline.py       EXP-C  U-Net single / dual
+│   ├── exp\_d\_spatial\_split.py       EXP-D  tile-level split (audit / split / train)
+│   ├── exp\_e\_diagnostic.py          EXP-E  difficulty-stratified diagnostic
+│   ├── exp\_f\_classical\_baselines.py EXP-F  Random Forest, XGBoost
+│   ├── exp\_g\_prithvi\_rerun.py       EXP-G  Prithvi-EO-1.0 + LoRA
+│   ├── exp\_h\_paired\_pixel\_tests.py  EXP-H  paired pixel-level tests
+│   ├── exp\_i\_change\_head\_loss.py    EXP-I  three change-head losses (9 runs)
+│   ├── exp\_j\_split\_report.py        EXP-J  split composition report
+│   ├── exp\_k\_label\_purity.py        EXP-K  separability ladder
+│   ├── exp\_m\_clean\_aux.py           EXP-M  geometry-based auxiliary label
+│   ├── exp\_n\_paired\_stats.py        EXP-N  paired statistics export
+│   ├── exp\_p\_common\_test.py         EXP-P  common evaluation set assembly
+│   ├── exp\_q\_common\_eval.py         EXP-Q  per-model evaluation on the common set
+│   ├── exp\_r\_did.py                 EXP-R  placebo / difference-in-differences
+│   ├── exp\_t\_leaveout.py            EXP-T  U-Net leave-out, disjoint seeds
+│   ├── exp\_u\_ablation\_all.py        EXP-U  controlled ablation, five families
+│   ├── exp\_v\_matched\_arm.py         EXP-V  sample-size-matched arm C′
+│   ├── exp\_x\_table1\_8seed.py        EXP-X  eight-seed top-up for Table I
+│   ├── review\_patch\_tables.py       assembles manuscript tables from run JSON
+│   ├── audit\_paper\_numbers.py       results vs manuscript, exits non-zero on mismatch
+│   ├── selftest\_p1\_extra.py         26 data-free checks
+│   ├── selftest\_p2.py               18 data-free checks
+│   └── run\_\*.sh                     batch drivers (gates, logs, idempotent)
 ├── rebuild/                     data reconstruction
-│   ├── rb\\\_common.py             STAC / WorldCover access, tiling helpers
-│   ├── rebuild\\\_dataset.py       builds data/processed\\\_dual/\\\*.npy
-│   ├── selftest\\\_rebuild.py      shape / dtype / prevalence / group checks
-│   └── run\\\_rebuild.sh           driver
+│   ├── rb\_common.py             STAC / WorldCover access, tiling helpers
+│   ├── rebuild\_dataset.py       builds data/processed\_dual/\*.npy
+│   ├── selftest\_rebuild.py      shape / dtype / prevalence / group checks
+│   └── run\_rebuild.sh           driver
 ├── figures/                     manuscript figures
-│   ├── morandi\\\_style.py, seacoral\\\_style.py   vendored plotting styles
-│   └── fig1\\\_design\\\_audit.py … fig6\\\_aux\\\_indices.py
+│   ├── morandi\_style.py, seacoral\_style.py   vendored plotting styles
+│   └── fig1\_design\_audit.py … fig6\_aux\_indices.py
 └── scripts/
-    ├── check\\\_env.sh             environment, path, GPU and data sanity
-    └── run\\\_all.sh               gates + all stages, `status` and `summary`
+    ├── check\_env.sh             environment, path, GPU and data sanity
+    └── run\_all.sh               gates + all stages, `status` and `summary`
 ```
 
 Outputs land in `results/supplementary/<stage>/` as JSON plus a Markdown table; figures land in
-`figures/\\\_out/` as vector PDF and 600 dpi PNG. Nothing under `results/` is committed.
+`figures/\_out/` as vector PDF and 600 dpi PNG. Nothing under `results/` is committed.
 
 \---
 
@@ -147,7 +147,7 @@ Run in an SSH terminal, or the JupyterLab *Terminal* tab.
 cd /root/autodl-tmp
 
 # 2) unpack the release (or git clone the repository)
-tar -xzf QaidamPov\\\_v1.0.0\\\_\\\*.tar.gz
+tar -xzf QaidamPov\_v1.0.0\_\*.tar.gz
 cd QaidamPov
 
 # 3) isolated environment
@@ -161,16 +161,16 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 ```
 
-**Expected:** `python -c "import torch; print(torch.\\\_\\\_version\\\_\\\_, torch.cuda.is\\\_available())"`
+**Expected:** `python -c "import torch; print(torch.\_\_version\_\_, torch.cuda.is\_available())"`
 prints e.g. `2.4.1+cu124 True`.
 
-> AutoDL images ship a working PyTorch. If `import torch` already succeeds \\\*before\\\* step 4, skip
+> AutoDL images ship a working PyTorch. If `import torch` already succeeds \*before\* step 4, skip
 > step 4 — reinstalling torch on a pre-built image is the most common way to break it.
 
 With conda instead of pip for the geospatial stack:
 
 ```bash
-conda env create -f environment.yml \\\&\\\& conda activate qaidam
+conda env create -f environment.yml \&\& conda activate qaidam
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 ```
 
@@ -180,20 +180,20 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 PowerShell, unless you have run `conda init`.
 
 ```bat
-cd D:\\\\work
-tar -xzf QaidamPov\\\_v1.0.0\\\_\\\*.tar.gz
+cd D:\\work
+tar -xzf QaidamPov\_v1.0.0\_\*.tar.gz
 cd QaidamPov
 conda create -n qaidam python=3.10 -y
 conda activate qaidam
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
-python supp\\\\selftest\\\_p2.py
+python supp\\selftest\_p2.py
 ```
 
-* Use `python supp\\\\exp\\\_x.py` in `cmd` and `python supp/exp\\\_x.py` in PowerShell / Git Bash; do not
+* Use `python supp\\exp\_x.py` in `cmd` and `python supp/exp\_x.py` in PowerShell / Git Bash; do not
 mix styles inside one command.
 * Long runs: open a second Anaconda Prompt, activate, `cd` to the project, then
-`python -u supp\\\\exp\\\_u\\\_ablation\\\_all.py --family unet > logs\\\\u.log 2>\\\&1` and watch the log in an
+`python -u supp\\exp\_u\_ablation\_all.py --family unet > logs\\u.log 2>\&1` and watch the log in an
 editor.
 * If `pip install rasterio` fails (rebuild route only):
 `conda install -c conda-forge rasterio pystac-client shapely pyproj -y`.
@@ -212,20 +212,20 @@ Four variables, each optional, each overridable by a CLI flag on the script in q
 
 |Variable|Meaning|Default|
 |-|-|-|
-|`QAIDAM\\\_ROOT`|repository root|two levels above `supp/`|
-|`QAIDAM\\\_DATA`|folder holding the `.npy` tensors|`$QAIDAM\\\_ROOT/data/processed\\\_dual`|
-|`QAIDAM\\\_RESULTS`|output folder|`$QAIDAM\\\_ROOT/results/supplementary`|
-|`PRITHVI\\\_DIR`|folder holding `Prithvi\\\_100M.pt`|`$QAIDAM\\\_ROOT/models/prithvi-100M`|
+|`QAIDAM\_ROOT`|repository root|two levels above `supp/`|
+|`QAIDAM\_DATA`|folder holding the `.npy` tensors|`$QAIDAM\_ROOT/data/processed\_dual`|
+|`QAIDAM\_RESULTS`|output folder|`$QAIDAM\_ROOT/results/supplementary`|
+|`PRITHVI\_DIR`|folder holding `Prithvi\_100M.pt`|`$QAIDAM\_ROOT/models/prithvi-100M`|
 
 ```bash
-export QAIDAM\\\_ROOT=/root/autodl-tmp/QaidamPov
-export QAIDAM\\\_DATA=$QAIDAM\\\_ROOT/data/processed\\\_dual
-export QAIDAM\\\_RESULTS=$QAIDAM\\\_ROOT/results/supplementary
-export PRITHVI\\\_DIR=$QAIDAM\\\_ROOT/models/prithvi-100M
+export QAIDAM\_ROOT=/root/autodl-tmp/QaidamPov
+export QAIDAM\_DATA=$QAIDAM\_ROOT/data/processed\_dual
+export QAIDAM\_RESULTS=$QAIDAM\_ROOT/results/supplementary
+export PRITHVI\_DIR=$QAIDAM\_ROOT/models/prithvi-100M
 ```
 
-If you leave the tree where you unpacked it and put the tensors in `data/processed\\\_dual`, **skip
-this section** — the defaults are already right. `bash scripts/check\\\_env.sh` prints the resolved
+If you leave the tree where you unpacked it and put the tensors in `data/processed\_dual`, **skip
+this section** — the defaults are already right. `bash scripts/check\_env.sh` prints the resolved
 values; run it after any change.
 
 \---
@@ -241,7 +241,7 @@ values; run it after any change.
 |Cloud mask|Sentinel-2 scene classification (Sen2Cor)|inside the L2A product|Copernicus|
 
 WorldCover tile names come from the **lower-left corner** of a 3° cell (e.g. `N36E093` covers
-36–39° N, 93–96° E); `rebuild/rb\\\_common.py` derives them from the MGRS tile, so you never type
+36–39° N, 93–96° E); `rebuild/rb\_common.py` derives them from the MGRS tile, so you never type
 them by hand.
 
 ### 6.2 Scene selection
@@ -275,32 +275,32 @@ a 15 % scene-level cloud-cover ceiling. The 18 tiles (Table A1 of the manuscript
 **Route A — archived tensors (fast, recommended).**
 
 ```bash
-mkdir -p data/processed\\\_dual
-tar -xzf QaidamSalineBench\\\_data\\\_v1.0.tar.gz -C data/processed\\\_dual
-python rebuild/selftest\\\_rebuild.py --verify-only --data-dir data/processed\\\_dual
+mkdir -p data/processed\_dual
+tar -xzf QaidamSalineBench\_data\_v1.0.tar.gz -C data/processed\_dual
+python rebuild/selftest\_rebuild.py --verify-only --data-dir data/processed\_dual
 ```
 
 Expected: shapes `(280,6,128,128)` / `(60,…)` / `(60,…)`, `float32`, class-60 prevalence
-0.62 ± 0.005, and `patch\\\_tiles.npy` with 400 integer group ids over 18 unique tiles.
+0.62 ± 0.005, and `patch\_tiles.npy` with 400 integer group ids over 18 unique tiles.
 
 **Route B — rebuild from public sources (slow, fully auditable).**
 
 ```bash
-cd rebuild \\\&\\\& bash run\\\_rebuild.sh
+cd rebuild \&\& bash run\_rebuild.sh
 ```
 
 Only the needed windows are streamed, so nothing large is cached. The pipeline writes
-`data/processed\\\_dual/`, `data\\\_card.json`, and a per-patch provenance table (tile, scene,
+`data/processed\_dual/`, `data\_card.json`, and a per-patch provenance table (tile, scene,
 row/col offset). Runtime is dominated by network I/O — tens of minutes to a few hours.
 
 ### 6.4 File schema
 
 |File|Shape|dtype|Meaning|
 |-|-|-|-|
-|`{split}\\\_x.npy`|(N, 6, 128, 128)|float32|reflectance × 10⁴|
-|`{split}\\\_y\\\_static.npy`|(N, 128, 128)|int64|binary saline proxy (0/1)|
-|`{split}\\\_y\\\_change.npy`|(N, 128, 128)|int64|four-class stability label (0–3)|
-|`patch\\\_tiles.npy`|(400,)|int64|MGRS tile id per patch → group id for the tile-level split|
+|`{split}\_x.npy`|(N, 6, 128, 128)|float32|reflectance × 10⁴|
+|`{split}\_y\_static.npy`|(N, 128, 128)|int64|binary saline proxy (0/1)|
+|`{split}\_y\_change.npy`|(N, 128, 128)|int64|four-class stability label (0–3)|
+|`patch\_tiles.npy`|(400,)|int64|MGRS tile id per patch → group id for the tile-level split|
 
 **Band order** (identical for every model; no index stack is given to the deep models):
 
@@ -324,36 +324,36 @@ label, which cannot inherit the WorldCover version difference. Build both folder
 
 ```bash
 # four-class geometric label: fringe / shoulder / core / non-saline
-python supp/exp\\\_m\\\_clean\\\_aux.py --src-dir data/processed\\\_dual --dst-dir data/data\\\_geoaux
+python supp/exp\_m\_clean\_aux.py --src-dir data/processed\_dual --dst-dir data/data\_geoaux
 
-# tile-level counterpart, split by patch\\\_tiles.npy
-python supp/exp\\\_d\\\_spatial\\\_split.py --mode split --data-dir data/data\\\_geoaux \\\\
-    --groups data/processed\\\_dual/patch\\\_tiles.npy --out-dir data --tag data\\\_grouped\\\_geoaux
+# tile-level counterpart, split by patch\_tiles.npy
+python supp/exp\_d\_spatial\_split.py --mode split --data-dir data/data\_geoaux \\
+    --groups data/processed\_dual/patch\_tiles.npy --out-dir data --tag data\_grouped\_geoaux
 ```
 
 |Folder|Contents|Used by|
 |-|-|-|
-|`data/data\\\_geoaux`|patch-level tensors, static label unchanged, change label replaced by the geometric four-class label|`exp\\\_u`, `exp\\\_v`, `exp\\\_t`|
-|`data/data\\\_grouped\\\_geoaux`|the same, re-split by tile (274/60/66)|`exp\\\_u`, `exp\\\_v`, `exp\\\_t`|
+|`data/data\_geoaux`|patch-level tensors, static label unchanged, change label replaced by the geometric four-class label|`exp\_u`, `exp\_v`, `exp\_t`|
+|`data/data\_grouped\_geoaux`|the same, re-split by tile (274/60/66)|`exp\_u`, `exp\_v`, `exp\_t`|
 
-`exp\\\_u`, `exp\\\_v` and `exp\\\_t` look for these under `$QAIDAM\\\_ROOT/data/` first, then under
+`exp\_u`, `exp\_v` and `exp\_t` look for these under `$QAIDAM\_ROOT/data/` first, then under
 `results/supplementary/`; override with `--patch-dir` / `--eval-dir`.
 
 ### 6.6 Prithvi weights
 
-Only the foundation-model arms need them (`exp\\\_g`, `exp\\\_u --family prithvi`,
-`exp\\\_v --family prithvi`, `exp\\\_x --what prithvi`).
+Only the foundation-model arms need them (`exp\_g`, `exp\_u --family prithvi`,
+`exp\_v --family prithvi`, `exp\_x --what prithvi`).
 
 ```bash
-export HF\\\_ENDPOINT=https://hf-mirror.com     # must be set before python starts
-pip install "huggingface\\\_hub\\\[cli]"
+export HF\_ENDPOINT=https://hf-mirror.com     # must be set before python starts
+pip install "huggingface\_hub\[cli]"
 huggingface-cli download ibm-nasa-geospatial/Prithvi-EO-1.0-100M --local-dir models/prithvi-100M
-ls models/prithvi-100M                        # -> Prithvi\\\_100M.pt
+ls models/prithvi-100M                        # -> Prithvi\_100M.pt
 ```
 
-Offline alternative: copy `Prithvi\\\_100M.pt` over and point `--prithvi-dir` (or `PRITHVI\\\_DIR`) at
-its folder. Accepted names: `Prithvi\\\_100M.pt`, `Prithvi\\\_100M.pth`, `prithvi\\\_100M.pt`,
-`Prithvi\\\_EO\\\_1.0\\\_100M.pt`.
+Offline alternative: copy `Prithvi\_100M.pt` over and point `--prithvi-dir` (or `PRITHVI\_DIR`) at
+its folder. Accepted names: `Prithvi\_100M.pt`, `Prithvi\_100M.pth`, `prithvi\_100M.pt`,
+`Prithvi\_EO\_1.0\_100M.pt`.
 
 If no checkpoint is found the code **does not crash**: it warns and falls back to a random `timm`
 initialisation. Those numbers are not foundation-model results.
@@ -361,9 +361,9 @@ initialisation. Those numbers are not foundation-model results.
 ### 6.7 Data integrity checks
 
 ```bash
-python rebuild/selftest\\\_rebuild.py --verify-only      # shapes, dtypes, prevalence, groups
-python supp/exp\\\_j\\\_split\\\_report.py                     # tile composition of both splits
-python supp/exp\\\_k\\\_label\\\_purity.py --data-dir data/processed\\\_dual --out-dir results/label\\\_purity
+python rebuild/selftest\_rebuild.py --verify-only      # shapes, dtypes, prevalence, groups
+python supp/exp\_j\_split\_report.py                     # tile composition of both splits
+python supp/exp\_k\_label\_purity.py --data-dir data/processed\_dual --out-dir results/label\_purity
 ```
 
 The third recomputes the separability ladder (Fisher ratios, linear AUC, single-band thresholds)
@@ -387,10 +387,10 @@ pixels; any change product built from them inherits that.
 Run in order; each gate fails loudly rather than silently.
 
 ```bash
-bash scripts/check\\\_env.sh                  # python, packages, paths, GPU, data
-python supp/selftest\\\_p1\\\_extra.py           # expect: PASSED 26 | FAILED 0
-python supp/selftest\\\_p2.py                 # expect: PASSED 18 | FAILED 0
-bash supp/run\\\_supplementary.sh gate        # expect: "gate passed — data loads, model trains"
+bash scripts/check\_env.sh                  # python, packages, paths, GPU, data
+python supp/selftest\_p1\_extra.py           # expect: PASSED 26 | FAILED 0
+python supp/selftest\_p2.py                 # expect: PASSED 18 | FAILED 0
+bash supp/run\_supplementary.sh gate        # expect: "gate passed — data loads, model trains"
 ```
 
 Gate 3 is the important one: it trains one configuration for two epochs on **your** tensors and
@@ -409,32 +409,32 @@ non-blocking progress check.
 
 |#|Stage|Command|Writes|Needed by|
 |-|-|-|-|-|
-|1|Protocol grid|`bash supp/run\\\_supplementary.sh expA`|`expA\\\_multiseed\\\_lambda/`|Tables I, V|
-|2|Raw metrics|`bash supp/run\\\_supplementary.sh expB`|`expB\\\_raw\\\_metrics/raw\\\_metrics\\\_all.json`|Table VI|
-|3|U-Net baseline|`bash supp/run\\\_supplementary.sh expC`|`expC\\\_unet/runs/\\\*.json`|Table I|
-|4|Tile-level split|`bash supp/run\\\_supplementary.sh expD split`|`expD\\\_spatial/grouped\\\_split.json`|Table II|
-|5|Tile-level models|`bash supp/run\\\_supplementary.sh expD train`|`expD\\\_spatial/grouped\\\_train\\\_results.json`|Table II|
-|6|Classical baselines|`python supp/exp\\\_f\\\_classical\\\_baselines.py`|`expF\\\_classical/classical\\\_results.json`|Tables I–II|
-|7|Prithvi + LoRA|`python supp/exp\\\_g\\\_prithvi\\\_rerun.py --prithvi-dir models/prithvi-100M`|`expG\\\_prithvi/prithvi\\\_results.json`|Tables I–II, VI|
-|8|Eight-seed top-up|`python supp/exp\\\_x\\\_table1\\\_8seed.py --what both`|patches stages 3 and 7|Tables I–II|
-|9|Common evaluation set|`bash supp/run\\\_common\\\_test.sh`|`common\\\_test/common\\\_index.json` + masks|stages 10–14|
-|10|Placebo / DiD|`python supp/exp\\\_r\\\_did.py`|`expR\\\_did/did.json`|Table IV|
-|11|Ablation, five families|`bash supp/run\\\_ablation\\\_all.sh`|`expU\\\_ablation/<family>/…`|Table III, Fig. 5|
-|12|Matched arm C′|`bash supp/run\\\_expV\\\_W.sh matched`|`expV\\\_matched/matched\\\_summary.json`|Table IV, Fig. 4|
-|13|Replication|`bash supp/run\\\_expV\\\_W.sh replicate`|`expW\\\_replicate/`|Table IV, Fig. 5|
-|14|Multi-task cells|`bash supp/run\\\_p2.sh`|`expM\\\_clean\\\_aux/`, `expI\\\_change\\\_head/`|Table V, Fig. 6|
-|15|Audit|`python supp/audit\\\_paper\\\_numbers.py --root results/supplementary`|console verdict|—|
+|1|Protocol grid|`bash supp/run\_supplementary.sh expA`|`expA\_multiseed\_lambda/`|Tables I, V|
+|2|Raw metrics|`bash supp/run\_supplementary.sh expB`|`expB\_raw\_metrics/raw\_metrics\_all.json`|Table VI|
+|3|U-Net baseline|`bash supp/run\_supplementary.sh expC`|`expC\_unet/runs/\*.json`|Table I|
+|4|Tile-level split|`bash supp/run\_supplementary.sh expD split`|`expD\_spatial/grouped\_split.json`|Table II|
+|5|Tile-level models|`bash supp/run\_supplementary.sh expD train`|`expD\_spatial/grouped\_train\_results.json`|Table II|
+|6|Classical baselines|`python supp/exp\_f\_classical\_baselines.py`|`expF\_classical/classical\_results.json`|Tables I–II|
+|7|Prithvi + LoRA|`python supp/exp\_g\_prithvi\_rerun.py --prithvi-dir models/prithvi-100M`|`expG\_prithvi/prithvi\_results.json`|Tables I–II, VI|
+|8|Eight-seed top-up|`python supp/exp\_x\_table1\_8seed.py --what both`|patches stages 3 and 7|Tables I–II|
+|9|Common evaluation set|`bash supp/run\_common\_test.sh`|`common\_test/common\_index.json` + masks|stages 10–14|
+|10|Placebo / DiD|`python supp/exp\_r\_did.py`|`expR\_did/did.json`|Table IV|
+|11|Ablation, five families|`bash supp/run\_ablation\_all.sh`|`expU\_ablation/<family>/…`|Table III, Fig. 5|
+|12|Matched arm C′|`bash supp/run\_expV\_W.sh matched`|`expV\_matched/matched\_summary.json`|Table IV, Fig. 4|
+|13|Replication|`bash supp/run\_expV\_W.sh replicate`|`expW\_replicate/`|Table IV, Fig. 5|
+|14|Multi-task cells|`bash supp/run\_p2.sh`|`expM\_clean\_aux/`, `expI\_change\_head/`|Table V, Fig. 6|
+|15|Audit|`python supp/audit\_paper\_numbers.py --root results/supplementary`|console verdict|—|
 
 Indicative cost on one 24 GB GPU: stage 6 and 15 minutes; stages 1–5, 7, 8, 10–14 hours each.
 Run the whole sequence detached — it executes the gates first and aborts on the first failure:
 
 ```bash
-nohup bash scripts/run\\\_all.sh > logs/boot.log 2>\\\&1 \\\&
-bash scripts/run\\\_all.sh status      # non-blocking
-bash scripts/run\\\_all.sh summary     # tables + audit
+nohup bash scripts/run\_all.sh > logs/boot.log 2>\&1 \&
+bash scripts/run\_all.sh status      # non-blocking
+bash scripts/run\_all.sh summary     # tables + audit
 ```
 
-Resume from a stage with `bash scripts/run\\\_all.sh from exp\\\_u`; re-run finished stages with
+Resume from a stage with `bash scripts/run\_all.sh from exp\_u`; re-run finished stages with
 `FORCE=1`.
 
 ### 8.2 Table by table
@@ -442,34 +442,35 @@ Resume from a stage with `bash scripts/run\\\_all.sh from exp\\\_u`; re-run fini
 **Table I — static classification, patch-level split (280/60/60; 983,040 test pixels)**
 
 ```bash
-bash supp/run\\\_supplementary.sh expA
-bash supp/run\\\_supplementary.sh expC
-python supp/exp\\\_f\\\_classical\\\_baselines.py
-python supp/exp\\\_g\\\_prithvi\\\_rerun.py --prithvi-dir models/prithvi-100M
-python supp/exp\\\_x\\\_table1\\\_8seed.py --what both
-python supp/review\\\_patch\\\_tables.py --inventory     # then build from the eight-seed runs
+bash supp/run\_supplementary.sh expA
+bash supp/run\_supplementary.sh expC
+python supp/exp\_f\_classical\_baselines.py
+python supp/exp\_g\_prithvi\_rerun.py --prithvi-dir models/prithvi-100M
+python supp/exp\_x\_table1\_8seed.py --what both
+python supp/review\_patch\_tables.py --inventory     # then build from the eight-seed runs
 ```
 
-Check: `RF\\\_raw` 0.9267 is the maximum; `Prithvi (dual)` 0.9101 is fourth of the six deep
-configurations; every deep cell is mean ± sd over eight seeds.
+Check: `RF\_raw` 0.9267 is the maximum; `Prithvi` at 0.8987 is the lowest of the six deep
+configurations, and the two U-Nets are the strongest (0.9101 dual, 0.9104 single); every deep cell
+is mean ± sd over eight seeds.
 
 **Table II — same models, tile-level split (274/60/66; 1,081,344 test pixels)**
 
 ```bash
-bash supp/run\\\_supplementary.sh expD split
-bash supp/run\\\_supplementary.sh expD train
-python supp/exp\\\_f\\\_classical\\\_baselines.py --data-dir results/supplementary/expD\\\_spatial/data\\\_grouped
+bash supp/run\_supplementary.sh expD split
+bash supp/run\_supplementary.sh expD train
+python supp/exp\_f\_classical\_baselines.py --data-dir results/supplementary/expD\_spatial/data\_grouped
 ```
 
-Check: `RF\\\_idx` 0.8686 (best), `Prithvi (dual)` 0.8205 (top of the deep models), U-Net dual
+Check: `RF\_idx` 0.8686 (best), `Prithvi (dual)` 0.8205 (top of the deep models), U-Net dual
 0.8070, Δ column reproducing the 11.5-point U-Net difference.
 
 **Table III — controlled ablation on the common evaluation set E**
 
 ```bash
-bash supp/run\\\_common\\\_test.sh
-bash supp/run\\\_ablation\\\_all.sh
-python supp/exp\\\_u\\\_ablation\\\_all.py --family all --compare   # or one family at a time
+bash supp/run\_common\_test.sh
+bash supp/run\_ablation\_all.sh
+python supp/exp\_u\_ablation\_all.py --family all --compare   # or one family at a time
 ```
 
 Check: arms A/B/C with A−B, B−C, DiD and share: 1.71 / 2.06 / 2.97 / 4.40 / 5.19 pp, 8/8 positive,
@@ -478,12 +479,12 @@ p = 0.0078.
 **Table IV — placebo, DiD, matched arm, pooled estimate**
 
 ```bash
-python supp/exp\\\_r\\\_did.py
-bash supp/run\\\_ablation\\\_all.sh
-bash supp/run\\\_expV\\\_W.sh matched
-bash supp/run\\\_expV\\\_W.sh replicate
-python supp/exp\\\_t\\\_leaveout.py          # optional U-Net leave-out -> pooled row
-bash supp/run\\\_expV\\\_W.sh compare
+python supp/exp\_r\_did.py
+bash supp/run\_ablation\_all.sh
+bash supp/run\_expV\_W.sh matched
+bash supp/run\_expV\_W.sh replicate
+python supp/exp\_t\_leaveout.py          # optional U-Net leave-out -> pooled row
+bash supp/run\_expV\_W.sh compare
 ```
 
 Check: Δseen +5.40, Δunseen +3.68, DiD +1.71; C′ gives 6.54 vs 0.17; pooled 1.30 \[0.69, 1.91].
@@ -491,7 +492,7 @@ Check: Δseen +5.40, Δunseen +3.68, DiD +1.71; C′ gives 6.54 vs 0.17; pooled 
 **Table V — multi-task gains, four cells**
 
 ```bash
-bash supp/run\\\_p2.sh
+bash supp/run\_p2.sh
 ```
 
 Check: no cell survives the Bonferroni threshold α = 0.0125; the largest point estimate is the
@@ -501,9 +502,9 @@ reaches p = 0.044, still above threshold.
 **Table VI — per-class precision / recall / F1**
 
 ```bash
-bash supp/run\\\_supplementary.sh expB
-python supp/exp\\\_i\\\_change\\\_head\\\_loss.py --configs ce,focal\\\_g2,focal\\\_g2\\\_bal
-python supp/exp\\\_g\\\_prithvi\\\_rerun.py --prithvi-dir models/prithvi-100M
+bash supp/run\_supplementary.sh expB
+python supp/exp\_i\_change\_head\_loss.py --configs ce,focal\_g2,focal\_g2\_bal
+python supp/exp\_g\_prithvi\_rerun.py --prithvi-dir models/prithvi-100M
 ```
 
 Check: each block pools its runs by summing 4 × 4 confusion matrices, so support is a multiple of
@@ -529,16 +530,16 @@ not comparable in width with those of the deep models.
 
 ```bash
 cd figures
-python fig1\\\_design\\\_audit.py        # Fig. 1  sampling design + leakage audit
-python fig2\\\_separability\\\_rank.py   # Fig. 2  separability ladder
-python fig3\\\_protocol\\\_gap.py        # Fig. 3  decomposition of the protocol gap
-python fig4\\\_matched\\\_arm.py         # Fig. 4  arm C′
-python fig5\\\_family\\\_gradient.py     # Fig. 5  family gradient
-python fig6\\\_aux\\\_indices.py         # Fig. 6  auxiliary head + index reversal
-ls \\\_out                            # vector PDF + 600 dpi PNG per figure
+python fig1\_design\_audit.py        # Fig. 1  sampling design + leakage audit
+python fig2\_separability\_rank.py   # Fig. 2  separability ladder
+python fig3\_protocol\_gap.py        # Fig. 3  decomposition of the protocol gap
+python fig4\_matched\_arm.py         # Fig. 4  arm C′
+python fig5\_family\_gradient.py     # Fig. 5  family gradient
+python fig6\_aux\_indices.py         # Fig. 6  auxiliary head + index reversal
+ls \_out                            # vector PDF + 600 dpi PNG per figure
 ```
 
-Each script also runs a programmatic check and prints `\\\[check] FigN: … texts, … overlaps`; zero
+Each script also runs a programmatic check and prints `\[check] FigN: … texts, … overlaps`; zero
 overlaps means no clipping or label collision. The values drawn are the frozen snapshot reported
 in the manuscript — §10 says where each comes from. If you change the data or the seeds, re-render
 from the JSON instead of editing numbers by hand.
@@ -549,35 +550,35 @@ from the JSON instead of editing numbers by hand.
 
 |Quantity|Value|File|
 |-|-|-|
-|Patches / tiles / bands|400 / 18 / 6|`data/processed\\\_dual/data\\\_card.json`|
-|Test pixels, patch / tile split|983,040 / 1,081,344|`expB\\\_raw\\\_metrics/raw\\\_metrics\\\_all.json`, `expD\\\_spatial/grouped\\\_split.json`|
-|Class-60 prevalence|0.625|`expB\\\_raw\\\_metrics/test\\\_distribution.json`|
-|Tiles straddling the patch split|18 / 18|`expJ\\\_split/split\\\_composition.json`|
-|Evaluation set E|66 = 48 `E\\\_seen` + 18 `E\\\_unseen` (10 early-stopping, 8 untouched)|`common\\\_test/common\\\_index.json`|
-|Constant / one-band / linear / RF / U-Net|0.625 / 0.821 / 0.890 / 0.9267 / 0.9101|`label\\\_purity/label\\\_separability.json`, `expF\\\_classical/`, `expC\\\_unet/`|
-|Fisher ratio (multivariate / B04 / B08)|2.39 / 2.27 / 0.10|`label\\\_purity/label\\\_separability.json`|
+|Patches / tiles / bands|400 / 18 / 6|`data/processed\_dual/data\_card.json`|
+|Test pixels, patch / tile split|983,040 / 1,081,344|`expB\_raw\_metrics/raw\_metrics\_all.json`, `expD\_spatial/grouped\_split.json`|
+|Class-60 prevalence|0.625|`expB\_raw\_metrics/test\_distribution.json`|
+|Tiles straddling the patch split|18 / 18|`expJ\_split/split\_composition.json`|
+|Evaluation set E|66 = 48 `E\_seen` + 18 `E\_unseen` (10 early-stopping, 8 untouched)|`common\_test/common\_index.json`|
+|Constant / one-band / linear / RF / U-Net (dual)|0.625 / 0.821 / 0.890 / 0.9267 / 0.9101|`label\_purity/label\_separability.json`, `expF\_classical/`, `expC\_unet/`|
+|Fisher ratio (multivariate / B04 / B11 / B08)|2.39 / 2.27 / 0.47 / 0.10|`label\_purity/label\_separability.json`|
 |Linear separability AUC|0.982|same|
-|Table II best / Prithvi / U-Net dual|0.8686 / 0.8205 / 0.8070|`expF\\\_classical/`, `expD\\\_spatial/grouped\\\_train\\\_results.json`|
-|Arms A/B/C, U-Net|0.9231 / 0.8741 / 0.8070|`expU\\\_ablation/unet/`|
-|DiD by family|1.71 / 2.06 / 2.97 / 4.40 / 5.19|`TABLE\\\_ablation\\\_all.md`|
-|Δseen / Δunseen, U-Net|+5.40 / +3.68|`expR\\\_did/did.json`|
-|Arm C′ split|6.54 / 0.17|`expV\\\_matched/matched\\\_summary.json`|
-|Replication / pooled|+0.90 \[−0.04, +1.85], 6/8 / +1.30 \[0.69, 1.91]|`expT\\\_leaveout/leaveout.json`|
-|Multi-task cells|+0.0087, −0.0000, +0.0032, +0.0201|`expM\\\_clean\\\_aux/`, `expA\\\_multiseed\\\_lambda/`|
-|Table VI macro-F1|0.525 / 0.522 / 0.571|`expB\\\_raw\\\_metrics/`, `expI\\\_change\\\_head/`, `expG\\\_prithvi/`|
+|Table II best / Prithvi / U-Net dual|0.8686 / 0.8205 / 0.8070|`expF\_classical/`, `expD\_spatial/grouped\_train\_results.json`|
+|Arms A/B/C, U-Net|0.9231 / 0.8741 / 0.8070|`expU\_ablation/unet/`|
+|DiD by family|1.71 / 2.06 / 2.97 / 4.40 / 5.19|`TABLE\_ablation\_all.md`|
+|Δseen / Δunseen, U-Net|+5.40 / +3.68|`expR\_did/did.json`|
+|Arm C′ split|6.54 / 0.17|`expV\_matched/matched\_summary.json`|
+|Replication / pooled|+0.90 \[−0.04, +1.85], 6/8 / +1.30 \[0.69, 1.91]|`expT\_leaveout/leaveout.json`|
+|Multi-task cells|+0.0087, −0.0000, +0.0032, +0.0201|`expM\_clean\_aux/`, `expA\_multiseed\_lambda/`|
+|Table VI macro-F1|0.525 / 0.522 / 0.571|`expB\_raw\_metrics/`, `expI\_change\_head/`, `expG\_prithvi/`|
 
 \---
 
 ## 11\. Verification and audit
 
 ```bash
-bash scripts/check\\\_env.sh
-python supp/selftest\\\_p1\\\_extra.py            # 26 checks
-python supp/selftest\\\_p2.py                  # 18 checks
-python supp/audit\\\_paper\\\_numbers.py --root results/supplementary
+bash scripts/check\_env.sh
+python supp/selftest\_p1\_extra.py            # 26 checks
+python supp/selftest\_p2.py                  # 18 checks
+python supp/audit\_paper\_numbers.py --root results/supplementary
 ```
 
-`audit\\\_paper\\\_numbers.py` compares nine scalars, the pooled confusion-matrix block and the
+`audit\_paper\_numbers.py` compares nine scalars, the pooled confusion-matrix block and the
 Table I–IV value sets against the manuscript and exits non-zero on a mismatch, printing the
 missing strings. It is the last step of the pipeline and the quickest way to tell whether a
 re-run is consistent with the paper. A failure after a successful run almost always means a
@@ -587,21 +588,21 @@ different seed set or a re-used results folder.
 
 ## 12\. Troubleshooting
 
-**Q1. `torch.cuda.is\\\_available()` is False.** Wheel does not match the driver. Check
+**Q1. `torch.cuda.is\_available()` is False.** Wheel does not match the driver. Check
 `nvidia-smi` (top right: `CUDA Version`) and reinstall the matching build, e.g.
 `pip install torch --index-url https://download.pytorch.org/whl/cu121`. On AutoDL prefer the
 pre-installed torch.
 
 **Q2. `ModuleNotFoundError: No module named 'common'`.** Wrong working directory. `cd supp/`, or
-run `python supp/exp\\\_x.py` from the repository root; the scripts put their own folder on
+run `python supp/exp\_x.py` from the repository root; the scripts put their own folder on
 `sys.path`.
 
-**Q3. `FileNotFoundError: .../train\\\_x.npy`.** Tensors are not where the script looks. Run
-`bash scripts/check\\\_env.sh`, then pass `--data-dir` or export `QAIDAM\\\_DATA`.
+**Q3. `FileNotFoundError: .../train\_x.npy`.** Tensors are not where the script looks. Run
+`bash scripts/check\_env.sh`, then pass `--data-dir` or export `QAIDAM\_DATA`.
 
 **Q4. Prithvi download fails.** Set the mirror **before** Python starts:
-`export HF\\\_ENDPOINT=https://hf-mirror.com`. Still failing: download elsewhere, copy
-`Prithvi\\\_100M.pt`, use `--prithvi-dir`.
+`export HF\_ENDPOINT=https://hf-mirror.com`. Still failing: download elsewhere, copy
+`Prithvi\_100M.pt`, use `--prithvi-dir`.
 
 **Q5. `CUDA out of memory`.** `--batch-size 4` (or 2). Batch size does not enter the reported
 metric but does change run-to-run spread slightly, so keep it constant across compared arms.
@@ -629,7 +630,7 @@ audit script. Those three cover almost every failure mode.
 
 ## 13\. Housekeeping
 
-* **Back up before shutdown:** `tar -czf QaidamPov\\\_results\\\_$(date +%m%d).tar.gz results/` and keep
+* **Back up before shutdown:** `tar -czf QaidamPov\_results\_$(date +%m%d).tar.gz results/` and keep
 it off the instance.
 * **AutoDL:** *Shutdown* keeps `/root/autodl-tmp` and stops GPU billing; *Release* wipes the disk —
 copy results off before releasing.
@@ -657,23 +658,23 @@ imagery © Copernicus; ESA WorldCover © ESA WorldCover project (CC BY 4.0); Pri
 
 ### v1.0.0 — 2026-12-05 (submission release)
 
-* Experiment suite covering everything reported in the paper: `exp\\\_u` (ablation across five
-families), `exp\\\_v` (matched arm C′), `exp\\\_t` (disjoint-seed replication), `exp\\\_r`
-(placebo / DiD), `exp\\\_x` (eight-seed top-up), `exp\\\_i` (three losses), `exp\\\_m` / `exp\\\_k` (clean
-auxiliary label, label purity), plus `audit\\\_paper\\\_numbers.py`.
-* All machine-specific defaults removed: paths resolve from `QAIDAM\\\_ROOT`, `QAIDAM\\\_DATA`,
-`QAIDAM\\\_RESULTS`, `PRITHVI\\\_DIR`, each falling back to the repository layout and each
+* Experiment suite covering everything reported in the paper: `exp\_u` (ablation across five
+families), `exp\_v` (matched arm C′), `exp\_t` (disjoint-seed replication), `exp\_r`
+(placebo / DiD), `exp\_x` (eight-seed top-up), `exp\_i` (three losses), `exp\_m` / `exp\_k` (clean
+auxiliary label, label purity), plus `audit\_paper\_numbers.py`.
+* All machine-specific defaults removed: paths resolve from `QAIDAM\_ROOT`, `QAIDAM\_DATA`,
+`QAIDAM\_RESULTS`, `PRITHVI\_DIR`, each falling back to the repository layout and each
 overridable by a CLI flag. The Prithvi search list no longer contains absolute server paths.
 * Figure scripts renamed to the manuscript figure numbers, made import-path agnostic, and given a
-portable output folder (`figures/\\\_out`); both plotting-style modules vendored.
+portable output folder (`figures/\_out`); both plotting-style modules vendored.
 * Documentation consolidated into this single file — installation, data, reproduction,
 provenance, verification, troubleshooting.
-* Internal revision artefacts (`apply\\\_tranche\\\*.py`, manuscript drafts, `.bak\\\_\\\*`, duplicated
+* Internal revision artefacts (`apply\_tranche\*.py`, manuscript drafts, `.bak\_\*`, duplicated
 scratch copies) are not part of the release; the scripts they patched are already in their
 final state here.
 
 **Known issues.** The deep pipeline is not bit-reproducible (≈ 0.2 pp between re-executions at a
 fixed seed; one re-execution moved 3.9 pp), so intervals quantify seed-to-seed variation only.
-`exp\\\_g` falls back to a random `timm` initialisation when no Prithvi checkpoint is present, and
+`exp\_g` falls back to a random `timm` initialisation when no Prithvi checkpoint is present, and
 such a run must not be reported as a foundation-model result.
 
