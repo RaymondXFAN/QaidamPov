@@ -1,12 +1,10 @@
 # QaidamPov
 
-**Spatial leakage and label separability drive reported accuracy in proxy-label bare-ground
-mapping: a spatially blind baseline outperforms a fine-tuned geospatial foundation model.**
+**Spatial leakage and label separability drive reported accuracy in proxy-label bare-ground mapping**
 
 Code, data-reconstruction pipeline, experiment suite and figure pipeline for the manuscript
 *"Spatial leakage and label separability drive reported accuracy in proxy-label bare-ground
-mapping"* (X. Pang, X. Fan, J. Li, L. Tang, Y. Zhu, L. Zhao), submitted to the *Arabian Journal
-for Science and Engineering*.
+mapping"*.
 
 Everything is rebuilt from **free, public** data — Sentinel-2 L2A through the AWS Earth Search
 STAC API, and ESA WorldCover for the labels — so the benchmark can be regenerated from scratch
@@ -151,7 +149,7 @@ Run in an SSH terminal, or the JupyterLab *Terminal* tab.
 cd /root/autodl-tmp
 
 # 2) unpack the release (or git clone the repository)
-tar -xzf QaidamPov_v1.0.0_*.tar.gz
+tar -xzf QaidamPov_v1.*.tar.gz
 cd QaidamPov
 
 # 3) isolated environment
@@ -185,7 +183,7 @@ PowerShell, unless you have run `conda init`.
 
 ```bat
 cd D:\work
-tar -xzf QaidamPov_v1.0.0_*.tar.gz
+tar -xzf QaidamPov_v1.*.tar.gz
 cd QaidamPov
 conda create -n qaidam python=3.10 -y
 conda activate qaidam
@@ -660,16 +658,10 @@ imagery © Copernicus; ESA WorldCover © ESA WorldCover project (CC BY 4.0); Pri
 
 ## 15. Author contributions
 
-Roles follow the CRediT taxonomy.
+**Xiaohu Fan** — methodology, software, supervision; contact for this repository:
+fanxiaohu@whcp.edu.cn.
 
-| Author | Role |
-|---|---|
-| Xuejiao Pang | Conceptualization, validation |
-| Xiaohu Fan | Software, methodology, supervision |
-| Jun Li | Formal analysis |
-| Li Tang | Writing – review & editing |
-| Yanyan Zhu | Writing – original draft, visualization |
-| Lixia Zhao | Investigation, funding acquisition |
+Additional code contributions: **Xuejiao Pang** and **Qubo Xie**.
 
 ---
 
@@ -701,13 +693,12 @@ checked and owned by the author team.
 
 ## 18. Version history
 
-### v1.1.0 — 2026-12-13 (AJSE submission release)
+### v1.1.0 — 2026-12-13 (submission release)
 
-* Title, author list and affiliation of the companion manuscript updated to the *Arabian Journal
-  for Science and Engineering* submission; `CITATION.cff` brought in line (author list, version,
-  release date).
-* This README gained three sections required by the journal: author contributions (CRediT),
-  acknowledgements, and a statement on the use of AI assistance.
+* Title, author list and affiliation of the companion manuscript updated; `CITATION.cff` brought
+  in line (author list, version, release date).
+* This README gained three sections: author contributions (CRediT), acknowledgements, and a
+  statement on the use of AI assistance.
 * `supp/audit_paper_numbers.py`: expected values in the audit table now match to a decimal-place
   dependent tolerance instead of an exact string, so rounded values in the manuscript (0.47 for
   the B11 Fisher ratio, 0.899 for the eight-seed Prithvi mean) pass while wrong digits still fail.
